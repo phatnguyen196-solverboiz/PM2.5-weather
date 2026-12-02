@@ -1,8 +1,8 @@
 # PM2.5-weather
 
-Hệ thống dự báo bụi mịn **PM2.5 đa chân trời (`+6h / +12h / +24h`)**, ước lượng bất định (**P10–P90**) và giám sát **trượt phân phối theo mùa (Seasonal Data & Concept Drift)** cho 3 đô thị lớn Việt Nam (**Hà Nội, TP.HCM, Đà Nẵng**).
+This system forecasts **PM2.5 at multiple horizons (`+6h / +12h / +24h`)**, estimates uncertainty (**P10–P90**), and monitors **seasonal data and concept drift** for three major Vietnamese cities: **Hà Nội, Ho Chi Minh City, and Đà Nẵng**.
 
-Dự án xây dựng trên nền data engine tự viết **[crawlkit](https://github.com/phatnguyen196-solverboiz/crawlkit)** (tách biệt rõ tầng thu thập dữ liệu và tầng ML).
+The project uses the custom **[crawlkit](https://github.com/phatnguyen196-solverboiz/crawlkit)** data engine and keeps data collection separate from the ML layer.
 
 ```mermaid
 flowchart LR
@@ -21,11 +21,11 @@ flowchart LR
 
 ---
 
-## Kết quả thực nghiệm (103.000+ giờ thật, 2023–2026)
+## Experimental results (103,000+ hours of observations, 2023–2026)
 
-### 1. So sánh 4 mô hình qua 6 fold Walk-Forward CV (toàn bộ 3 thành phố)
+### 1. Four models across six walk-forward cross-validation folds (all three cities)
 
-| Chân trời | Mô hình | MAE (µg/m³) | RMSE | R² | Spike F1 (≥35.5) | Unhealthy F1 (≥55.5) | Phủ P10–P90 |
+| Horizon | Model | MAE (µg/m³) | RMSE | R² | Spike F1 (≥35.5) | Unhealthy F1 (≥55.5) | P10–P90 coverage |
 |---|---|---:|---:|---:|---:|---:|---:|
 | **+6h** | Persistence (`y_t`) | 12.11 | 20.16 | 0.294 | 0.653 | 0.512 | — |
 | **+6h** | Seasonal 24h | 11.08 | 18.18 | 0.426 | 0.692 | 0.571 | — |
@@ -40,68 +40,68 @@ flowchart LR
 | **+24h** | Ridge | 10.00 | 15.16 | 0.601 | 0.749 | 0.620 | — |
 | **+24h** | **LightGBM** | **8.45 (-23.7%)** | **13.16** | **0.699** | **0.772** | **0.700** | **72.9%** |
 
-Theo từng thành phố ở chân trời **+24h**:
+Results by city at the **+24h** horizon:
 - **Hà Nội:** Persistence MAE `18.97` → LightGBM **`13.45` (-29.1%)**, Spike F1 **`0.830`**
-- **TP.HCM:** Persistence MAE `8.70` → LightGBM **`6.89` (-20.8%)**, Spike F1 **`0.674`**
+- **Ho Chi Minh City:** Persistence MAE `8.70` → LightGBM **`6.89` (-20.8%)**, Spike F1 **`0.674`**
 - **Đà Nẵng:** Persistence MAE `5.58` → LightGBM **`5.01` (-10.2%)**, Spike F1 **`0.501`**
 
-![So sánh MAE qua các chân trời](reports/figures/horizon_comparison.png)
+![MAE comparison across forecast horizons](reports/figures/horizon_comparison.png)
 
-### 2. Đợt ô nhiễm đỉnh tại Hà Nội (+24h kèm dải bất định P10–P90)
+### 2. Peak pollution episode in Hà Nội (+24h forecast with a P10–P90 uncertainty band)
 
-![Đợt ô nhiễm đỉnh tại Hà Nội](reports/figures/hanoi_forecast_episode.png)
+![Peak pollution episode in Hà Nội](reports/figures/hanoi_forecast_episode.png)
 
-### 3. Yếu tố khí tượng dẫn dắt (+24h)
+### 3. Leading weather predictors (+24h)
 
-Sau trạng thái hiện tại (`pm2_5_now`, `pm2_5_lag_1`), các biến vật lý có đóng góp lớn nhất là **tốc độ gió dự báo (`fc_wind_speed`, 4.45%)**, **thành phần hướng gió Bắc–Nam (`fc_wind_u`, 2.15%)**, **chu kỳ mùa (`target_doy_sin/cos`, 4.24%)**, **tổng lượng mưa rửa trôi (`fc_precip_sum_h`, 1.76%)** và **tỷ lệ bụi mịn/thô (`pm_fine_ratio`, 1.71%)**.
+After the most recent PM2.5 readings (`pm2_5_now`, `pm2_5_lag_1`), the largest contributors are **forecast wind speed (`fc_wind_speed`, 4.45%)**, **the north–south wind component (`fc_wind_u`, 2.15%)**, **the seasonal cycle (`target_doy_sin/cos`, 4.24%)**, **cumulative precipitation associated with washout (`fc_precip_sum_h`, 1.76%)**, and **the fine-to-coarse particle ratio (`pm_fine_ratio`, 1.71%)**.
 
-![Top 15 đặc trưng quan trọng nhất](reports/figures/feature_importance.png)
+![Top 15 features by importance](reports/figures/feature_importance.png)
 
-### 4. Phân tích Seasonal Concept Drift tại Hà Nội
+### 4. Seasonal concept drift in Hà Nội
 
-So sánh giữa mùa mưa (tháng 5–9) và mùa đông (tháng 11–3), các biến khí tượng dịch chuyển rất mạnh (`pressure_now` PSI = `4.13`, `temp_now` PSI = `3.49`, `precip_roll_24` PSI = `1.31`). Khi giữ lại tập kiểm định mùa đông Hà Nội (`2026-11-01` → `2026-12-02`, 768 giờ):
+Weather variables shifted substantially between the rainy season (May–Sep) and winter (Nov–Mar): `pressure_now` PSI = `4.13`, `temp_now` PSI = `3.49`, and `precip_roll_24` PSI = `1.31`. Using a held-out winter evaluation set for Hà Nội (`2026-11-01` → `2026-12-02`, 768 hours):
 
-| Tập huấn luyện | Số giờ train | MAE (µg/m³) | RMSE | Bias | Spike F1 (≥35.5) | Unhealthy F1 (≥55.5) |
+| Training set | Training hours | MAE (µg/m³) | RMSE | Bias | Spike F1 (≥35.5) | Unhealthy F1 (≥55.5) |
 |---|---:|---:|---:|---:|---:|---:|
-| Chỉ mùa mưa (May–Sep) | 14,016 | 19.19 | 23.54 | +17.21 | 0.608 | 0.583 |
-| **Đa mùa (tất cả lịch sử trước đó)** | 32,160 | **12.53** | **16.61** | +8.08 | **0.700** | **0.660** |
+| Rainy season only (May–Sep) | 14,016 | 19.19 | 23.54 | +17.21 | 0.608 | 0.583 |
+| **Multiple seasons (all earlier observations)** | 32,160 | **12.53** | **16.61** | +8.08 | **0.700** | **0.660** |
 
-Mô hình chỉ học mùa mưa bị **tăng +53.1% MAE** khi triển khai vào đầu mùa đông — minh chứng rõ tại sao cần backfill đa mùa và giám sát PSI liên tục.
+The rainy-season-only model recorded **53.1% higher MAE** in early winter than the model trained across seasons. This highlights the value of backfilling multiple seasons and monitoring PSI continuously.
 
-![Trượt phân phối theo mùa tại Hà Nội](reports/figures/seasonal_drift.png)
-
----
-
-## Error Analysis & Hạn chế hiện tại
-
-Chi tiết đầy đủ xem tại [reports/evaluation.md](reports/evaluation.md) và [reports/drift.md](reports/drift.md). Một số hạn chế rút ra từ phân tích lỗi:
-
-1. **Co về trung bình ở đỉnh cực đoan (`≥ 55.5 µg/m³`):** Ở nhóm Unhealthy, LightGBM giảm MAE từ `30.70` xuống `22.59` nhưng vẫn có thiên lệch dự đoán thấp (`bias = -16.40`), đặc biệt ở các đợt ô nhiễm đột biến ban đêm vượt `180–210 µg/m³` tại Hà Nội khi gió yếu (~5 km/h).
-   - *Hướng cải thiện:* biến đổi mục tiêu `log1p(pm2_5)`, dùng loss bất đối xứng cho vùng cực trị, và ghép thêm tín hiệu đốt rơm rạ / cháy rừng vệ tinh (NASA FIRMS).
-2. **Giả định Perfect-Prog cho khí tượng lịch sử:** Backfill lịch sử dùng thời tiết tái phân tích ERA5 (`archive-api`) tại `t + h`, còn thực tế vận hành dùng dự báo thời tiết (`api.open-meteo.com`). Độ lệch giữa 2 nguồn có thể định lượng trực tiếp bằng Open-Meteo `previous-runs-api`.
-3. **Độ phủ khoảng P10–P90 (~73% so với mục tiêu 80%):** Quantile regression có xu hướng hơi hẹp ở đuôi phân phối; có thể hiệu chỉnh bằng **Conformal Prediction (CQR)** trên fold gần nhất để đạt độ phủ chuẩn 80%.
+![Seasonal distribution drift in Hà Nội](reports/figures/seasonal_drift.png)
 
 ---
 
-## Cấu trúc thư mục
+## Error analysis and current limitations
+
+See [reports/evaluation.md](reports/evaluation.md) and [reports/drift.md](reports/drift.md) for details. The error analysis identified these limitations:
+
+1. **Regression toward the mean at extreme peaks (`≥ 55.5 µg/m³`):** In the Unhealthy range, LightGBM reduces MAE from `30.70` to `22.59` but still underpredicts (`bias = -16.40`), especially during overnight spikes above `180–210 µg/m³` in Hà Nội when winds are light (~5 km/h).
+   - *Potential improvements:* transform the target with `log1p(pm2_5)`, use an asymmetric loss for extreme observations, and add satellite detections of crop-residue burning and wildfires (NASA FIRMS).
+2. **Perfect-prognosis assumption for historical weather:** The historical backfill uses ERA5 reanalysis (`archive-api`) at `t + h`, whereas production uses weather forecasts (`api.open-meteo.com`). The gap between the two can be measured using Open-Meteo's `previous-runs-api`.
+3. **P10–P90 interval coverage (~73% versus an 80% target):** Quantile regression tends to yield intervals that are slightly too narrow in the tails. **Conformalized quantile regression (CQR)** on the most recent fold could calibrate them toward the 80% target.
+
+---
+
+## Repository structure
 
 ```text
 PM2.5-weather/
-├── crawlkit.yaml                 # Cấu hình project cho crawlkit
+├── crawlkit.yaml                 # crawlkit project configuration
 ├── adapters/
-│   ├── air_quality.py            # Adapter crawlkit (live + historical_url backfill)
-│   └── meteo.py                  # Adapter crawlkit (8 biến khí tượng khớp train/serve)
+│   ├── air_quality.py            # crawlkit adapter (live data + historical_url backfill)
+│   └── meteo.py                  # crawlkit adapter (8 weather variables shared by training and serving)
 ├── pm25_weather/
-│   ├── backfill.py               # Tải lịch sử theo năm dùng chính parser của adapter
-│   ├── features.py               # DuckDB union + 64 feature point-in-time (zero leakage)
+│   ├── backfill.py               # Fetch historical data by year using the adapter's parser
+│   ├── features.py               # DuckDB union + 64 point-in-time features (no leakage)
 │   ├── splits.py                 # Purged expanding-window walk-forward CV
 │   ├── metrics.py                # MAE/RMSE/R2 + EPA Spike F1 + P10–P90 coverage
-│   ├── train.py                  # Benchmark 4 mô hình + Error Analysis + lưu model
-│   ├── drift.py                  # PSI theo mùa + thí nghiệm Cross-Season Concept Drift
-│   ├── plots.py                  # Xuất 4 biểu đồ đánh giá & drift
-│   ├── predict.py                # Dự báo live + cảnh báo Telegram
+│   ├── train.py                  # Benchmark four models, analyze errors, and save models
+│   ├── drift.py                  # Seasonal PSI + cross-season concept drift experiment
+│   ├── plots.py                  # Generate four evaluation and drift charts
+│   ├── predict.py                # Live forecasts + Telegram alerts
 │   └── cli.py                    # CLI `pm25`
-├── reports/                      # Báo cáo evaluation.md, drift.md, JSON và figures/
-├── tests/test_pipeline.py        # Test chống data leakage, purge gap & synthetic E2E
+├── reports/                      # Evaluation and drift reports, JSON outputs, and figures/
+├── tests/test_pipeline.py        # Data leakage, purge gap, and synthetic end-to-end tests
 └── .github/workflows/            # CI (ruff + pytest) & daily crawlkit cron
 ```
