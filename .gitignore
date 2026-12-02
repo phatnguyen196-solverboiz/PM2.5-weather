@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+# Raw crawled data, bulk backfill parquet, and binary model artifacts stay local / data branch
+data/
+models/

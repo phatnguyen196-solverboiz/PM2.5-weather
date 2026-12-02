@@ -1,0 +1,4 @@
+# crawlkit project config for PM2.5-weather
+data_dir: data
+adapters_dir: adapters
+run: [air_quality, meteo]

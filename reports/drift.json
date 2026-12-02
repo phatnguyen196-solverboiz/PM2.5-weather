@@ -1,0 +1,449 @@
+{
+  "city": "hanoi",
+  "horizon": 24,
+  "seasonal_psi_wet_vs_dry": {
+    "pm2_5_now": {
+      "psi": 0.0364,
+      "status": "stable"
+    },
+    "pm10_now": {
+      "psi": 0.0393,
+      "status": "stable"
+    },
+    "temp_now": {
+      "psi": 3.488,
+      "status": "major_drift"
+    },
+    "rh_now": {
+      "psi": 0.2049,
+      "status": "moderate_drift"
+    },
+    "wind_speed_now": {
+      "psi": 0.0376,
+      "status": "stable"
+    },
+    "pressure_now": {
+      "psi": 4.1331,
+      "status": "major_drift"
+    },
+    "stagnation_now": {
+      "psi": 0.0362,
+      "status": "stable"
+    },
+    "precip_roll_24": {
+      "psi": 1.3089,
+      "status": "major_drift"
+    }
+  },
+  "recent_30d_vs_history_psi": {
+    "pm2_5_now": {
+      "psi": 0.4768,
+      "status": "major_drift"
+    },
+    "pm10_now": {
+      "psi": 0.8281,
+      "status": "major_drift"
+    },
+    "temp_now": {
+      "psi": 0.7574,
+      "status": "major_drift"
+    },
+    "rh_now": {
+      "psi": 0.0652,
+      "status": "stable"
+    },
+    "wind_speed_now": {
+      "psi": 0.0969,
+      "status": "stable"
+    },
+    "pressure_now": {
+      "psi": 5.3354,
+      "status": "major_drift"
+    },
+    "stagnation_now": {
+      "psi": 0.0954,
+      "status": "stable"
+    },
+    "precip_roll_24": {
+      "psi": 0.0887,
+      "status": "stable"
+    }
+  },
+  "cross_season_experiment": {
+    "test_window": [
+      "2026-11-01 00:00:00",
+      "2026-12-02 23:00:00"
+    ],
+    "test_rows": 768,
+    "wet_only_train_rows": 14016,
+    "all_seasons_train_rows": 32160,
+    "wet_only_model": {
+      "n": 768,
+      "mae": 19.192,
+      "rmse": 23.542,
+      "r2": -0.053,
+      "bias": 17.214,
+      "usg_precision": 0.4405,
+      "usg_recall": 0.9823,
+      "usg_f1": 0.6082,
+      "usg_support": 226,
+      "unhealthy_precision": 0.4291,
+      "unhealthy_recall": 0.9106,
+      "unhealthy_f1": 0.5833,
+      "unhealthy_support": 123
+    },
+    "all_seasons_model": {
+      "n": 768,
+      "mae": 12.533,
+      "rmse": 16.605,
+      "r2": 0.4762,
+      "bias": 8.083,
+      "usg_precision": 0.5597,
+      "usg_recall": 0.9336,
+      "usg_f1": 0.6998,
+      "usg_support": 226,
+      "unhealthy_precision": 0.5593,
+      "unhealthy_recall": 0.8049,
+      "unhealthy_f1": 0.66,
+      "unhealthy_support": 123
+    }
+  },
+  "monthly_pm25": [
+    {
+      "month": "2023-01",
+      "count": 720,
+      "mean": 57.55,
+      "median": 46.4,
+      "p90": 105.9
+    },
+    {
+      "month": "2023-02",
+      "count": 672,
+      "mean": 48.16,
+      "median": 39.4,
+      "p90": 90.98
+    },
+    {
+      "month": "2023-03",
+      "count": 744,
+      "mean": 49.76,
+      "median": 43.15,
+      "p90": 84.71
+    },
+    {
+      "month": "2023-04",
+      "count": 720,
+      "mean": 52.51,
+      "median": 46.15,
+      "p90": 89.63
+    },
+    {
+      "month": "2023-05",
+      "count": 744,
+      "mean": 36.84,
+      "median": 31.3,
+      "p90": 60.14
+    },
+    {
+      "month": "2023-06",
+      "count": 720,
+      "mean": 40.77,
+      "median": 36.1,
+      "p90": 67.32
+    },
+    {
+      "month": "2023-07",
+      "count": 744,
+      "mean": 34.39,
+      "median": 31.0,
+      "p90": 57.4
+    },
+    {
+      "month": "2023-08",
+      "count": 744,
+      "mean": 46.1,
+      "median": 44.55,
+      "p90": 72.54
+    },
+    {
+      "month": "2023-09",
+      "count": 720,
+      "mean": 35.05,
+      "median": 30.5,
+      "p90": 60.53
+    },
+    {
+      "month": "2023-10",
+      "count": 744,
+      "mean": 36.69,
+      "median": 32.0,
+      "p90": 69.32
+    },
+    {
+      "month": "2023-11",
+      "count": 720,
+      "mean": 43.99,
+      "median": 37.35,
+      "p90": 83.1
+    },
+    {
+      "month": "2023-12",
+      "count": 744,
+      "mean": 36.72,
+      "median": 31.3,
+      "p90": 64.44
+    },
+    {
+      "month": "2024-01",
+      "count": 744,
+      "mean": 30.89,
+      "median": 26.6,
+      "p90": 52.3
+    },
+    {
+      "month": "2024-02",
+      "count": 696,
+      "mean": 28.71,
+      "median": 24.75,
+      "p90": 45.35
+    },
+    {
+      "month": "2024-03",
+      "count": 744,
+      "mean": 43.08,
+      "median": 38.2,
+      "p90": 72.54
+    },
+    {
+      "month": "2024-04",
+      "count": 720,
+      "mean": 43.7,
+      "median": 39.2,
+      "p90": 73.33
+    },
+    {
+      "month": "2024-05",
+      "count": 744,
+      "mean": 40.97,
+      "median": 37.4,
+      "p90": 71.41
+    },
+    {
+      "month": "2024-06",
+      "count": 720,
+      "mean": 32.88,
+      "median": 29.5,
+      "p90": 54.9
+    },
+    {
+      "month": "2024-07",
+      "count": 744,
+      "mean": 30.59,
+      "median": 27.35,
+      "p90": 51.97
+    },
+    {
+      "month": "2024-08",
+      "count": 744,
+      "mean": 47.33,
+      "median": 46.05,
+      "p90": 71.14
+    },
+    {
+      "month": "2024-09",
+      "count": 720,
+      "mean": 39.93,
+      "median": 32.5,
+      "p90": 76.44
+    },
+    {
+      "month": "2024-10",
+      "count": 744,
+      "mean": 38.06,
+      "median": 31.6,
+      "p90": 69.48
+    },
+    {
+      "month": "2024-11",
+      "count": 720,
+      "mean": 46.0,
+      "median": 39.1,
+      "p90": 83.69
+    },
+    {
+      "month": "2024-12",
+      "count": 744,
+      "mean": 56.38,
+      "median": 48.7,
+      "p90": 106.48
+    },
+    {
+      "month": "2025-01",
+      "count": 744,
+      "mean": 71.43,
+      "median": 64.5,
+      "p90": 134.1
+    },
+    {
+      "month": "2025-02",
+      "count": 672,
+      "mean": 43.98,
+      "median": 39.1,
+      "p90": 71.68
+    },
+    {
+      "month": "2025-03",
+      "count": 744,
+      "mean": 48.52,
+      "median": 42.7,
+      "p90": 89.25
+    },
+    {
+      "month": "2025-04",
+      "count": 720,
+      "mean": 68.85,
+      "median": 59.6,
+      "p90": 116.22
+    },
+    {
+      "month": "2025-05",
+      "count": 744,
+      "mean": 43.55,
+      "median": 39.55,
+      "p90": 62.83
+    },
+    {
+      "month": "2025-06",
+      "count": 720,
+      "mean": 46.43,
+      "median": 42.4,
+      "p90": 75.02
+    },
+    {
+      "month": "2025-07",
+      "count": 744,
+      "mean": 58.22,
+      "median": 50.1,
+      "p90": 106.11
+    },
+    {
+      "month": "2025-08",
+      "count": 744,
+      "mean": 48.89,
+      "median": 41.2,
+      "p90": 82.0
+    },
+    {
+      "month": "2025-09",
+      "count": 720,
+      "mean": 48.9,
+      "median": 41.0,
+      "p90": 87.82
+    },
+    {
+      "month": "2025-10",
+      "count": 744,
+      "mean": 41.1,
+      "median": 30.5,
+      "p90": 80.24
+    },
+    {
+      "month": "2025-11",
+      "count": 720,
+      "mean": 41.8,
+      "median": 30.2,
+      "p90": 91.37
+    },
+    {
+      "month": "2025-12",
+      "count": 744,
+      "mean": 61.94,
+      "median": 57.95,
+      "p90": 108.22
+    },
+    {
+      "month": "2026-01",
+      "count": 744,
+      "mean": 53.86,
+      "median": 46.85,
+      "p90": 107.04
+    },
+    {
+      "month": "2026-02",
+      "count": 672,
+      "mean": 46.2,
+      "median": 42.0,
+      "p90": 74.68
+    },
+    {
+      "month": "2026-03",
+      "count": 744,
+      "mean": 42.5,
+      "median": 35.35,
+      "p90": 76.47
+    },
+    {
+      "month": "2026-04",
+      "count": 720,
+      "mean": 67.02,
+      "median": 60.3,
+      "p90": 113.22
+    },
+    {
+      "month": "2026-05",
+      "count": 744,
+      "mean": 39.86,
+      "median": 35.3,
+      "p90": 63.73
+    },
+    {
+      "month": "2026-06",
+      "count": 720,
+      "mean": 43.03,
+      "median": 37.7,
+      "p90": 69.22
+    },
+    {
+      "month": "2026-07",
+      "count": 744,
+      "mean": 48.2,
+      "median": 42.8,
+      "p90": 88.49
+    },
+    {
+      "month": "2026-08",
+      "count": 744,
+      "mean": 50.95,
+      "median": 39.2,
+      "p90": 106.75
+    },
+    {
+      "month": "2026-09",
+      "count": 720,
+      "mean": 51.08,
+      "median": 38.2,
+      "p90": 112.07
+    },
+    {
+      "month": "2026-10",
+      "count": 744,
+      "mean": 43.67,
+      "median": 33.95,
+      "p90": 82.2
+    },
+    {
+      "month": "2026-11",
+      "count": 720,
+      "mean": 31.31,
+      "median": 23.85,
+      "p90": 69.22
+    },
+    {
+      "month": "2026-12",
+      "count": 48,
+      "mean": 43.5,
+      "median": 33.5,
+      "p90": 82.05
+    }
+  ]
+}
