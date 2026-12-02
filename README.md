@@ -21,15 +21,6 @@ flowchart LR
 
 ---
 
-## Điểm khác biệt so với bài toán dự báo đại trà
-
-- **Tự chủ nguồn dữ liệu 2 lớp (Zero Train–Serve Skew):** Dùng chung 2 adapter `crawlkit` ([adapters/air_quality.py](adapters/air_quality.py), [adapters/meteo.py](adapters/meteo.py)) cho cả backfill lịch sử (2023–2026) lẫn crawl hằng ngày; 8 biến khí tượng và 7 biến chất lượng không khí khớp schema 100% giữa tập train và lúc dự báo live.
-- **Chống Data Leakage tuyệt đối:** Lưới thời gian 1 giờ chuẩn hóa theo từng thành phố; toàn bộ lag/rolling chất ô nhiễm bị ràng buộc chặt `<= t` (đã có unit test nhiễu hóa tương lai trong [tests/test_pipeline.py](tests/test_pipeline.py)); Walk-Forward CV có **purge gap đúng bằng `horizon` giờ** giữa `train_end` và `val_start`.
-- **Đánh giá gắn với vận hành:** Ngoài MAE/RMSE/R², đo trực tiếp **Spike Alert F1** theo ngưỡng **US EPA** (USG `≥ 35.5 µg/m³` và Unhealthy `≥ 55.5 µg/m³`) và độ phủ khoảng tin cậy **P10–P90**.
-- **Đo lường Seasonal Concept Drift bằng thí nghiệm thật:** Tính PSI giữa mùa mưa (tháng 5–9) và mùa đông Hà Nội (tháng 11–3) và kiểm chứng sự sụt giảm hiệu năng khi đem mô hình mùa mưa đi dự báo mùa đông.
-
----
-
 ## Kết quả thực nghiệm (103.000+ giờ thật, 2023–2026)
 
 ### 1. So sánh 4 mô hình qua 6 fold Walk-Forward CV (toàn bộ 3 thành phố)
@@ -89,34 +80,6 @@ Chi tiết đầy đủ xem tại [reports/evaluation.md](reports/evaluation.md)
    - *Hướng cải thiện:* biến đổi mục tiêu `log1p(pm2_5)`, dùng loss bất đối xứng cho vùng cực trị, và ghép thêm tín hiệu đốt rơm rạ / cháy rừng vệ tinh (NASA FIRMS).
 2. **Giả định Perfect-Prog cho khí tượng lịch sử:** Backfill lịch sử dùng thời tiết tái phân tích ERA5 (`archive-api`) tại `t + h`, còn thực tế vận hành dùng dự báo thời tiết (`api.open-meteo.com`). Độ lệch giữa 2 nguồn có thể định lượng trực tiếp bằng Open-Meteo `previous-runs-api`.
 3. **Độ phủ khoảng P10–P90 (~73% so với mục tiêu 80%):** Quantile regression có xu hướng hơi hẹp ở đuôi phân phối; có thể hiệu chỉnh bằng **Conformal Prediction (CQR)** trên fold gần nhất để đạt độ phủ chuẩn 80%.
-
----
-
-## Cách chạy lại toàn bộ dự án
-
-```bash
-git clone https://github.com/phatnguyen196-solverboiz/PM2.5-weather
-cd PM2.5-weather
-pip install -e ".[dev]"
-
-# 1. Backfill 2023–nay + cập nhật bản live qua crawlkit
-pm25 backfill --start 2023-01-01
-crawlkit run
-crawlkit export
-
-# 2. Huấn luyện Walk-Forward CV, tính drift và xuất biểu đồ
-pm25 train
-pm25 drift
-pm25 plots
-
-# 3. Dự báo live (+6h / +12h / +24h), kèm so sánh với Open-Meteo
-pm25 predict
-# Thêm --alert để gửi cảnh báo Telegram khi dự báo >= 55.5 ug/m3
-
-# 4. Kiểm thử (chống leakage, purge gap, PSI, end-to-end)
-ruff check .
-pytest -q
-```
 
 ---
 
