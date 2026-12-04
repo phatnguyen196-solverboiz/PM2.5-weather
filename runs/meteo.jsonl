@@ -1,1 +1,2 @@
 {"ts": "2026-12-03T22:50:16+00:00", "adapter": "meteo", "ok": true, "duration_s": 1.06, "pages": 3, "new": 648, "errors": []}
+{"ts": "2026-12-04T12:02:35+00:00", "adapter": "meteo", "ok": true, "duration_s": 1.04, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 507, "changed": 141, "warnings": [], "errors": []}
