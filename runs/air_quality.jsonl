@@ -3,3 +3,4 @@
 {"ts": "2026-12-05T05:12:26+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.15, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 454, "changed": 122, "new": 72, "warnings": [], "errors": []}
 {"ts": "2026-12-06T04:51:34+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.33, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 448, "changed": 128, "new": 72, "warnings": [], "errors": []}
 {"ts": "2026-12-07T05:12:15+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.4, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 447, "changed": 129, "new": 72, "warnings": [], "errors": []}
+{"ts": "2026-12-08T09:00:31+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.15, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 450, "changed": 126, "new": 72, "warnings": [], "errors": []}
