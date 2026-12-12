@@ -7,3 +7,4 @@
 {"ts": "2026-12-09T08:34:22+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.13, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 448, "changed": 128, "new": 72, "warnings": [], "errors": []}
 {"ts": "2026-12-10T12:02:58+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.45, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 447, "changed": 129, "new": 72, "warnings": [], "errors": []}
 {"ts": "2026-12-11T12:49:05+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.28, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 453, "changed": 123, "new": 72, "warnings": [], "errors": []}
+{"ts": "2026-12-12T12:58:04+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.34, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 449, "changed": 127, "new": 72, "warnings": [], "errors": []}
