@@ -21,3 +21,4 @@
 {"ts": "2026-12-23T04:00:29+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.14, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 447, "changed": 129, "new": 72, "warnings": [], "errors": []}
 {"ts": "2026-12-24T04:06:44+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.25, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 447, "changed": 129, "new": 72, "warnings": [], "errors": []}
 {"ts": "2026-12-25T03:52:23+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.22, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 447, "changed": 129, "new": 72, "warnings": [], "errors": []}
+{"ts": "2026-12-26T03:49:54+00:00", "adapter": "air_quality", "ok": true, "duration_s": 1.14, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 447, "changed": 129, "new": 72, "warnings": [], "errors": []}
