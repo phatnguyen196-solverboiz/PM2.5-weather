@@ -27,3 +27,4 @@
 {"ts": "2026-12-29T05:17:14+00:00", "adapter": "meteo", "ok": true, "duration_s": 1.08, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 453, "changed": 123, "new": 72, "warnings": [], "errors": []}
 {"ts": "2026-12-30T04:09:17+00:00", "adapter": "meteo", "ok": true, "duration_s": 1.05, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 453, "changed": 123, "new": 72, "warnings": [], "errors": []}
 {"ts": "2026-12-31T04:20:19+00:00", "adapter": "meteo", "ok": true, "duration_s": 1.07, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 453, "changed": 123, "new": 72, "warnings": [], "errors": []}
+{"ts": "2027-01-02T04:02:24+00:00", "adapter": "meteo", "ok": true, "duration_s": 1.05, "pages": 3, "not_modified": 0, "parsed": 648, "unchanged": 381, "changed": 123, "new": 144, "warnings": [], "errors": []}
